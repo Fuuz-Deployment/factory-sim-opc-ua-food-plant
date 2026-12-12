@@ -120,7 +120,20 @@ test('MES interface: order download handshake, andon light and heartbeat on the 
     assert.equal(await w(c.session, 'AndonLight', DataType.String, 'RED_FLASH'), StatusCodes.Good);
     assert.equal(sim.get('Capper_Mes_AndonLight').value, 'RED_FLASH');
     assert.equal(await w(c.session, 'OrderAck', DataType.Boolean, true), StatusCodes.BadNotWritable);
-    assert.ok(await until(() => sim.get('Capper_Mes_GoodCount').value === sim.get('Capper_ProdProcessedCount').value - sim.get('Capper_ProdDefectiveCount').value, 3000), 'GoodCount = processed - defective');
+    // GoodCount is an expr tag sampled on its own interval while the PackML model moves the counters every 250 ms,
+    // so compare at the moment the engine publishes GoodCount, when the counters it was computed from are current
+    const good = await new Promise((resolve) => {
+      const t = setTimeout(() => { sim.off('values', on); resolve(null); }, 5000);
+      function on(batch) {
+        const g = batch.find(x => x.id === 'Capper_Mes_GoodCount');
+        if (!g) { return; }
+        clearTimeout(t); sim.off('values', on);
+        resolve({ good: g.value, expected: sim.get('Capper_ProdProcessedCount').value - sim.get('Capper_ProdDefectiveCount').value });
+      }
+      sim.on('values', on);
+    });
+    assert.ok(good, 'GoodCount is published');
+    assert.equal(good.good, good.expected, 'GoodCount = processed - defective');
     const hb0 = (await read(c.session, MES + '/Heartbeat')).value.value;
     assert.ok(await until(async () => (await read(c.session, MES + '/Heartbeat')).value.value > hb0, 4000), 'heartbeat counts');
   } finally { await c.close(); }
