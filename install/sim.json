@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../install/sim.schema.json",
+  "$schema": "https://raw.githubusercontent.com/Fuuz-Deployment/factory-sim-sdk/main/sdk/sim.schema.json",
   "id": "opcua-food-plant",
   "title": "Food plant (OPC UA)",
   "ui": 7011,
