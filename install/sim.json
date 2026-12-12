@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Fuuz-Deployment/factory-sim-sdk/main/sdk/sim.schema.json",
+  "id": "opcua-food-plant",
+  "title": "Food plant (OPC UA)",
+  "ui": 7011,
+  "ports": [
+    7011,
+    4841
+  ],
+  "short": "FoodPlant",
+  "needs": [],
+  "bundles": [
+    "mes-developer",
+    "bootcamp-301",
+    "process",
+    "protocols"
+  ]
+}
