@@ -1,6 +1,6 @@
 {
   "name": "factory-sim-opc-ua-food-plant",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "type": "module",
   "description": "OPC UA food plant simulator: a dairy with HTST, CIP and a PackML (OPC 30050) packaging line.",
@@ -14,7 +14,7 @@
     "make-preset": "node scripts/make-preset.mjs"
   },
   "dependencies": {
-    "@fuuz-sims/sdk": "https://github.com/Fuuz-Deployment/factory-sim-sdk/releases/download/v1.0.2/fuuz-sims-sdk-1.0.2.tgz",
+    "@fuuz-sims/sdk": "https://github.com/Fuuz-Deployment/factory-sim-sdk/releases/download/v1.0.4/fuuz-sims-sdk-1.0.4.tgz",
     "node-opcua": "2.186.15"
   },
   "repository": {
