@@ -1,6 +1,6 @@
 # Factory Sim OPC UA Food Plant
 
-A fluid-milk dairy on OPC UA: silos, an HTST pasteurizer (a food-safety CCP), a PackML filling line, CIP, refrigeration, utilities. 173 tags. The everyday OPC UA plant: subscriptions, OEE, label printing off the filler. Bootcamp courses 1, 4 and 11.
+A fluid-milk dairy on OPC UA: silos, an HTST pasteurizer (a food-safety CCP), a PackML filling line with an MES interface (order download handshake, andon light, good count, heartbeat), CIP, refrigeration, utilities. 189 tags. The everyday OPC UA plant: subscriptions, OEE, label printing off the filler, MES order download. Bootcamp courses 1, 4 and 11, and the MES developer course.
 
 This is the Fuuz package for the **Food plant (OPC UA)** simulator (`opcua-food-plant`) of the [Factory Simulation Suite](https://github.com/Fuuz-Deployment/factory-simulation-suite):
 realistic plant machines and business systems that run in Docker on your own computer. It adds to your Fuuz tenant
@@ -29,4 +29,4 @@ realistic plant machines and business systems that run in Docker on your own com
 - Device subscriptions: 11
 
 Version 1.3.2. Built from [fuuz-plant-sim](https://github.com/Fuuz-Deployment/fuuz-plant-sim) and released with
-Factory Simulation Suite 0.3.7. For development, demos and training, not for production use.
+Factory Simulation Suite 0.3.8. For development, demos and training, not for production use.
