@@ -42,7 +42,9 @@ number (within one update, 1 s), and drops it when the MES drops `OrderReq`. The
 array is fine), or write `CommandRequest`: 1 Reset, 2 Start, 3 Stop, 4 Hold, 5 Unhold, 6 Suspend,
 7 Unsuspend, 8 Abort, 9 Clear, 10 Complete. A command not allowed in the current state returns
 `BadInvalidState` (methods) or is logged and ignored (CommandRequest). Machines Stop when the plant
-goes to CIP and, with `packml.autoRun`, Reset and Start again in Production. Catalog alarms listed
+goes to CIP and, with `packml.autoRun`, Reset and Start again in Production. The plant cleans on its own only
+every 7 to 14 days, so a class or demo doesn't find the line stopped; press **CIP** on the Live View to clean now
+(**Reset to preset** picks this up on an existing install). Catalog alarms listed
 in a machine's `holdAlarms` / `abortAlarms` (Settings → Edit as JSON) Hold or Abort it with a stop
 reason, and Start / Unhold are refused while one is active.
 

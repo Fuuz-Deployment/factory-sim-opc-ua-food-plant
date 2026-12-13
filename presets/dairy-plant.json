@@ -21,8 +21,8 @@
     "states": {
       "Production": {
         "dwellS": {
-          "min": 14400,
-          "max": 28800
+          "min": 604800,
+          "max": 1209600
         },
         "next": {
           "CIP": 1
