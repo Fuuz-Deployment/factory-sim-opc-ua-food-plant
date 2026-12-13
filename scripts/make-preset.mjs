@@ -233,7 +233,9 @@ const preset = {
   model: {
     initial: 'Production',
     states: {
-      Production: { dwellS: { min: 14400, max: 28800 }, next: { CIP: 1 } },
+      // Production runs a week or two between automatic cleans, so a class, demo or lab never finds the line stopped
+      // for CIP; press CIP on the Live View to clean now.
+      Production: { dwellS: { min: 604800, max: 1209600 }, next: { CIP: 1 } },
       CIP: { dwellS: { min: 3000, max: 3600 }, next: { Production: 1 } }
     }
   },
