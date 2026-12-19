@@ -1,6 +1,6 @@
 {
   "name": "factory-sim-opc-ua-food-plant",
-  "version": "1.4.4",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "OPC UA food plant simulator: a dairy with HTST, CIP and a PackML (OPC 30050) packaging line.",

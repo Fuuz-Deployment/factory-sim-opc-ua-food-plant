@@ -9,14 +9,14 @@ refrigeration, boiler and utilities. 189 tags in the `dairy-plant` preset. Resea
 ## Connect
 | From | Endpoint |
 |---|---|
-| plant-floor network (Fuuz gateway) | `opc.tcp://opcua-food-plant:4840/UA/FoodPlant` (172.30.0.11) |
-| this PC (Docker) | `opc.tcp://localhost:4841/UA/FoodPlant` (advertised, so clients reconnect to it) |
-| native run | `opc.tcp://localhost:4840/UA/FoodPlant` |
+| Fuuz gateway (in Docker) | `opc.tcp://host.docker.internal:4841/UA/FoodPlant` |
+| this PC, under the fuuz-sim app | `opc.tcp://localhost:4841/UA/FoodPlant` |
+| from source, default `PROTOCOL_PORT` | `opc.tcp://localhost:4840/UA/FoodPlant` |
 
 Security **None + anonymous** by default (what the Fuuz gateway uses). Settings → *Security* adds
 Basic256Sha256 Sign / SignAndEncrypt and an optional user name and password; the server's
-certificate is in `/data/pki` and client certificates are accepted automatically.
-Config UI: http://localhost:7011 (Docker) or the `UI_PORT` of a native run.
+certificate is in `pki/` next to the `STATE_FILE` and client certificates are accepted automatically.
+Config UI: http://localhost:7011 under the fuuz-sim app, or the `UI_PORT` of a run from source (default 8080).
 
 ## Address space
 | Where | What |
@@ -64,13 +64,15 @@ reason, and Start / Unhold are refused while one is active.
 
 ## Run
 ```
-node src/main.mjs                       # from apps/opcua-food-plant; or `npm start`
+npm ci                                  # Node.js 22 or newer
+node src/main.mjs                       # or `npm start`: UI http://localhost:8080, OPC UA on 4840
 npm test                                # 9 end-to-end tests with node-opcua's client (~15 s)
 npm run make-preset                     # regenerate presets/dairy-plant.json from scripts/make-preset.mjs
 ```
 Environment: `PROTOCOL_PORT` (4840), `OPCUA_PATH` (/UA/FoodPlant), `OPCUA_ALT_HOSTS`,
 `OPCUA_ADVERTISED_ENDPOINTS`, `ADVERTISE_HOST` / `ADVERTISE_PORT` (shown on the Device page),
-`PKI_DIR`, plus the core's `PRESET`, `STATE_FILE`, `UI_PORT`, `DEVICE_NAME`, `SEED`, `TIME_FACTOR`.
+`PKI_DIR`, plus the core's `PRESET`, `STATE_FILE`, `UI_PORT`, `DEVICE_NAME`, `SEED`, `TIME_FACTOR`. The fuuz-sim app
+starts it with the environment in [install/sim.json](install/sim.json): UI on 7011, OPC UA on 4841.
 
 ## Scenarios in the preset
 Pasteurizer divert (CCP) · CIP conductivity low · Filler jam (Held, stop reason, unhold) ·
