@@ -1,12 +1,12 @@
 # Acceptance: opcua-food-plant against real clients
 
-Run on the host after `docker compose -f apps/opcua-food-plant/docker-compose.yml up -d --build`
-(from `sims/`). Tick each line and note the client version. Nothing here writes to a Fuuz tenant
+Run on the host with the simulator on (the fuuz-sim dashboard, or from source
+`PROTOCOL_PORT=4841 UI_PORT=7011 npm start`). Tick each line and note the client version. Nothing here writes to a Fuuz tenant
 unless you choose to create device subscriptions there.
 
 ## A. UaExpert (Unified Automation), from the PC
 - [ ] Add server `opc.tcp://localhost:4841/UA/FoodPlant`, None / Anonymous: connects without a
-      hostname or endpoint warning (the server advertises the port-mapped URL).
+      hostname or endpoint warning.
 - [ ] Address space: `Objects/ENT-ACME/SITE-DETROIT/…` areas, `Alarms`, `Objects/PackMLObjects` with
       FILLER01, CAPPER01, CASEPACKER01, PALLETIZER01.
 - [ ] Data Access view: `HTST01/HoldTubeTemp` changes about once a second, StatusCode Good,
@@ -24,10 +24,9 @@ unless you choose to create device subscriptions there.
       SignAndEncrypt (trust the server certificate in UaExpert); a user name / password set in
       Settings is accepted, a wrong one gives `BadUserAccessDenied`.
 
-## B. Fuuz gateway (plant-floor network)
-Prerequisite: the gateway container joined `plant-floor` (sims/README.md § Run in Docker).
-- [ ] Device with driver *OPC UA client*, URL `opc.tcp://opcua-food-plant:4840/UA/FoodPlant`
-      (or `opc.tcp://172.30.0.11:4840/UA/FoodPlant`), Security None, Anonymous: connects.
+## B. Fuuz gateway (sims-gateway, in Docker)
+- [ ] Device with driver *OPC UA client*, URL `opc.tcp://host.docker.internal:4841/UA/FoodPlant`
+      (the simulator on the host), Security None, Anonymous: connects.
 - [ ] Browse / tag import lists the tree under ENT-ACME.
 - [ ] Device subscriptions (node values) on 20+ tags across areas all deliver; Config UI → Clients
       shows one OPC UA session per subscription (the gateway's known behavior) and no refusals.
